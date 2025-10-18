@@ -1,0 +1,25 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:15
+    container_name: my_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345678
+      POSTGRES_DB: postgres
+    ports:
+      - "5431:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./data_schema:/docker-entrypoint-initdb.d   # <── runs your backup on first start
+volumes:
+  db_data:
+
+  # docker cp backup.sql my_postgres:/backup.sql
+  # docker exec -it my_postgres psql -U postgres -d postgres -f /backup.sql
+  # docker exec -it my_postgres psql -U postgres -d postgres
+  # docker exec -it my_postgres psql -U postgres -d postgres -c "\dt"
+  # docker exec -it my_postgres psql -U postgres -d postgres -c "SELECT * FROM your_table;"
+  # docker exec -it my_postgres pg_dump -U postgres -d postgres -f /backup.sql
